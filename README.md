@@ -6,7 +6,7 @@ Built on a **Google Pixel 5 (8 GB) with LineageOS**. Other phones need different
 
 > This guide is written from my build notes. Step 3 is an outline, not a full copy-and-paste install. If something does not work, please open an issue.
 
-<!-- VIDEO: put the YouTube link here -->
+**[Watch the video on YouTube](https://youtu.be/GqDIA-rh0rI)**
 
 ## Read this first
 
