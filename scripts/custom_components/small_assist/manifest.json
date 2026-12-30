@@ -1,0 +1,10 @@
+{
+  "domain": "small_assist",
+  "name": "Small Assist",
+  "version": "1.0.0",
+  "documentation": "https://github.com/sumedhtare/home-assistant-on-android",
+  "codeowners": [],
+  "dependencies": ["conversation"],
+  "iot_class": "calculated",
+  "requirements": []
+}

@@ -110,6 +110,8 @@ python3 -m homeassistant --config /config
 
 Open `http://<your static IP>:8123` and create your account.
 
+The [scripts](scripts/) folder has ready-made files for starting it: `enter.sh` opens the Linux folder and `services.sh` runs Home Assistant and the AI.
+
 If `umoci` fails on the image, copy it once with `skopeo copy --dest-decompress` to a `dir:` folder, then back to `oci:`.
 
 ## 4. Add the AI
@@ -132,8 +134,8 @@ llama-server -m Qwen3.5-2B-Q4_0.gguf --host 127.0.0.1 --port 8080 -c 8192 -t 2 -
 
 ## 6. Keep it running
 
-- Start both programs from an Android init script when the phone has booted. A system update can remove the script.
-- Limit charging, because a phone at 100 % all day can swell its battery. On the Pixel 5, as root, after every restart:
+- Start both programs when the phone boots with [`services.sh`](scripts/services.sh) and [`linux-services.rc`](scripts/linux-services.rc). The [install steps](scripts/README.md) are in the scripts folder. A system update can remove the boot file.
+- Limit charging, because a phone at 100 % all day can swell its battery. `services.sh` does this on the Pixel 5. By hand, as root, after every restart:
 
 ```bash
 echo 60 > /sys/devices/platform/soc/soc:google,charger/charge_stop_level
@@ -151,4 +153,4 @@ echo 50 > /sys/devices/platform/soc/soc:google,charger/charge_start_level
 | First question after a restart | about 40 s |
 | 4B model | 178 MB of memory left, too big |
 
-These come from a tuned setup that gives the AI less text to read. A plain setup can be slower. The AI also makes mistakes, such as calling a light "off" when it cannot reach it.
+These come from a tuned setup that gives the AI less text to read. The optional [small_assist](scripts/README.md#optional-small_assist) component is one part of it. A plain setup can be slower. The AI also makes mistakes, such as calling a light "off" when it cannot reach it.
